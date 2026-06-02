@@ -2,247 +2,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JASTEB ROYALE - VIP Dashboard</title>
-    <!-- Font Mewah: Playfair Display (Judul) & Inter (Isi) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <title>Jasteb Pro Dashboard</title>
+    <!-- Menggunakan Font Google: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* PALET WARNA BANGSAWAN */
-            --royal-gold: #d4af37;          /* Emas Klasik */
-            --royal-gold-light: #f3e5ab;    /* Emas Muda untuk Highlight */
-            --midnight-blue: #0a192f;       /* Biru Gelap Malam */
-            --deep-navy: #112240;           /* Biru Laut Dalam */
-            --rich-black: #020c1b;          /* Hitam Pekat */
-            --ivory-white: #fdfbf7;         /* Putih Gading (tidak menyilaukan) */
-            --text-gold: #e6c200;           /* Emas Terang untuk Teks */
+            /* Palette Warna Elegan */
+            --primary-blue: #0056b3;       /* Biru Profesional */
+            --primary-hover: #004494;
+            --accent-red: #dc3545;         /* Merah Elegan */
+            --bg-body: #f0f2f5;            /* Abu-abu sangat muda */
+            --bg-white: #ffffff;
+            --text-main: #1a1a1a;          /* Hitam Pekat */
+            --text-secondary: #6c757d;     /* Abu-abu teks */
+            --border-light: #e1e4e8;
             
-            /* EFEK */
-            --glass-bg: rgba(10, 25, 47, 0.85);
-            --border-gold: 1px solid rgba(212, 175, 55, 0.3);
-            --shadow-luxury: 0 20px 50px rgba(0, 0, 0, 0.5);
-            --glow: 0 0 15px rgba(212, 175, 55, 0.15);
+            /* Shadows */
+            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
 
         body {
-            background-color: var(--rich-black);
-            /* Background Gradient Mewah */
-            background-image: radial-gradient(circle at 50% 0%, #1b2e4b 0%, var(--rich-black) 70%);
+            background-color: var(--bg-body);
             height: 100vh;
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            color: var(--ivory-white);
-            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
         }
 
-        /* --- LOGIN PAGE (THE GATE) --- */
+        /* --- LOGIN PAGE --- */
         #login-container {
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            padding: 60px 50px;
-            border-radius: 4px; /* Sudut tajam lebih elegan */
+            background: var(--bg-white);
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-hover);
             width: 100%;
-            max-width: 450px;
+            max-width: 420px;
             text-align: center;
             position: relative;
-            border: var(--border-gold);
-            box-shadow: var(--shadow-luxury), inset 0 0 30px rgba(0,0,0,0.5);
-            transition: all 0.5s ease;
-        }
-
-        /* Garis emas dekoratif */
-        #login-container::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: var(--royal-gold);
+            overflow: hidden;
+            border-top: 4px solid var(--primary-blue);
         }
 
         .brand-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 32px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
             font-weight: 700;
-            color: var(--ivory-white);
+            color: var(--text-main);
             margin-bottom: 5px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            letter-spacing: -0.5px;
         }
         
-        .brand-logo span { color: var(--royal-gold); }
+        .brand-logo span { color: var(--primary-blue); }
 
         .login-subtitle {
-            color: #8892b0;
-            font-size: 12px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 40px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            padding-bottom: 20px;
-            display: inline-block;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 30px;
         }
 
         .login-input {
             width: 100%;
-            padding: 18px;
-            margin-bottom: 25px;
-            border: 1px solid #233554;
-            border-radius: 2px;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
             font-size: 16px;
-            background: rgba(2, 12, 27, 0.6);
-            color: var(--royal-gold);
-            text-align: center;
-            letter-spacing: 2px;
+            background: #fafafa;
             transition: all 0.3s;
         }
 
         .login-input:focus { 
-            border-color: var(--royal-gold); 
+            border-color: var(--primary-blue); 
+            background: #fff;
             outline: none;
-            box-shadow: var(--glow);
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
         }
-        
-        .login-input::placeholder { color: #495670; }
 
         .btn-login {
             width: 100%;
-            padding: 18px;
-            background: transparent;
-            color: var(--royal-gold);
-            border: 1px solid var(--royal-gold);
-            font-size: 14px;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-blue), #003d80);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
             font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
             cursor: pointer;
-            transition: all 0.4s ease;
-            font-family: 'Inter', sans-serif;
-            position: relative;
-            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
         }
 
         .btn-login:hover { 
-            background: rgba(212, 175, 55, 0.1);
-            box-shadow: var(--glow);
-            letter-spacing: 3px;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.3);
         }
 
         .error-text {
-            color: #ff5f5f;
-            font-size: 13px;
-            margin-top: 20px;
+            color: var(--accent-red);
+            font-size: 14px;
+            margin-top: 15px;
             display: none;
-            letter-spacing: 1px;
+            font-weight: 500;
         }
 
         /* --- DASHBOARD LAYOUT --- */
         #dashboard-container {
             display: none;
-            width: 95%;
-            height: 90%;
-            background: var(--midnight-blue);
-            border: var(--border-gold);
-            box-shadow: var(--shadow-luxury);
+            width: 100%;
+            height: 100%;
+            background: var(--bg-white);
             display: flex;
-            overflow: hidden;
+            box-shadow: var(--shadow-soft);
         }
 
         /* Sidebar Kiri */
         .message-list-panel {
-            width: 400px;
-            border-right: var(--border-gold);
-            background: rgba(17, 34, 64, 0.5);
+            width: 380px;
+            border-right: 1px solid var(--border-light);
+            background: var(--bg-white);
             display: flex;
             flex-direction: column;
+            z-index: 2;
         }
 
         .sidebar-header {
-            padding: 30px;
-            background: var(--deep-navy);
-            border-bottom: var(--border-gold);
+            padding: 25px;
+            background: #fff;
+            border-bottom: 1px solid var(--border-light);
         }
 
         .sidebar-title {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: 20px;
-            color: var(--royal-gold);
-            margin-bottom: 20px;
-            letter-spacing: 1px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 20px;
+            background: var(--accent-red);
+            border-radius: 2px;
         }
 
         .search-bar {
             width: 100%;
-            padding: 12px;
-            border-radius: 2px;
-            border: 1px solid #233554;
-            background: var(--rich-black);
-            color: white;
-            font-family: 'Inter', sans-serif;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: #f8f9fa;
+            font-size: 14px;
+            transition: all 0.3s;
         }
         
-        .search-bar:focus { border-color: var(--royal-gold); outline: none; }
+        .search-bar:focus {
+            background: #fff;
+            border-color: var(--primary-blue);
+            outline: none;
+        }
 
-        .list-scroll { flex: 1; overflow-y: auto; }
-        
-        /* Scrollbar Mewah */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--rich-black); }
-        ::-webkit-scrollbar-thumb { background: #233554; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--royal-gold); }
+        .list-scroll {
+            flex: 1;
+            overflow-y: auto;
+        }
 
         /* Item Pesan */
         .msg-item {
-            padding: 25px 30px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
             cursor: pointer;
-            transition: all 0.3s;
-            border-left: 3px solid transparent;
+            transition: all 0.2s;
+            position: relative;
         }
 
-        .msg-item:hover { 
-            background: rgba(255,255,255,0.02); 
-            padding-left: 35px; /* Efek geser sedikit */
-        }
+        .msg-item:hover { background-color: #f8faff; }
         
         .msg-item.active { 
-            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
-            border-left: 3px solid var(--royal-gold);
+            background-color: #f0f7ff; 
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .msg-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
         }
 
         .msg-sender {
-            font-family: 'Playfair Display', serif;
-            font-size: 16px;
-            color: var(--ivory-white);
-            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .msg-time {
+            font-size: 12px;
+            color: #adb5bd;
         }
 
         .msg-preview {
-            font-size: 12px;
-            color: #8892b0;
-            letter-spacing: 0.5px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .status-dot {
-            height: 6px; width: 6px; border-radius: 50%; display: inline-block; margin-right: 8px;
-            box-shadow: 0 0 5px currentColor;
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
         }
-        .dot-green { background-color: #64ffda; color: #64ffda; }
-        .dot-yellow { background-color: var(--royal-gold); color: var(--royal-gold); }
+        .dot-green { background-color: #28a745; }
+        .dot-yellow { background-color: #ffc107; }
 
         /* Panel Kanan (Detail) */
         .message-detail-panel {
             flex: 1;
-            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMGExOTJmIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxMTIyNDAiLz4KPC9zdmc+'); /* Pattern halus */
-            padding: 50px;
+            background: #f8f9fa;
+            padding: 40px;
             display: flex;
             flex-direction: column;
             position: relative;
+            overflow-y: auto;
         }
 
         .empty-state {
@@ -251,133 +248,134 @@
             align-items: center;
             justify-content: center;
             height: 100%;
-            color: #233554;
+            color: #adb5bd;
             text-align: center;
         }
-        .empty-state h3 { font-family: 'Playfair Display'; color: var(--royal-gold); opacity: 0.5; margin-top: 20px;}
+        
+        .empty-state svg { stroke: #dee2e6; margin-bottom: 15px; }
 
         .detail-card {
-            background: var(--midnight-blue);
-            border: var(--border-gold);
-            padding: 50px;
-            max-width: 750px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            padding: 40px;
+            max-width: 700px;
             width: 100%;
             margin: 0 auto;
             display: none;
-            animation: fadeInLuxury 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-            position: relative;
-        }
-        
-        /* Hiasan sudut kartu */
-        .detail-card::after {
-            content: ''; position: absolute; bottom: 0; right: 0;
-            width: 30px; height: 30px;
-            border-bottom: 2px solid var(--royal-gold);
-            border-right: 2px solid var(--royal-gold);
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-light);
         }
 
-        @keyframes fadeInLuxury { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
 
         .detail-header {
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid var(--border-light);
             padding-bottom: 25px;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         .detail-title { 
-            font-family: 'Playfair Display', serif;
-            font-size: 32px; 
-            color: var(--ivory-white); 
+            font-family: 'Poppins', sans-serif;
+            font-size: 26px; 
+            font-weight: 600; 
+            color: var(--text-main); 
             margin-bottom: 10px; 
         }
         
         .detail-meta { 
-            font-size: 12px; 
-            color: var(--royal-gold); 
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            font-size: 14px; 
+            color: var(--text-secondary); 
+            display: flex;
+            gap: 15px;
         }
 
         .wa-number-box {
-            background: var(--rich-black);
-            border: 1px solid #233554;
-            padding: 30px;
+            background: #f8f9fa;
+            border: 1px dashed var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
             text-align: center;
-            margin: 40px 0;
-            position: relative;
+            margin: 30px 0;
         }
 
         .wa-number-display {
-            font-family: 'Playfair Display', serif;
-            font-size: 36px;
-            color: var(--royal-gold);
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: 1px;
         }
 
         .action-group {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 40px;
+            gap: 15px;
+            margin-top: 30px;
         }
 
         .action-btn {
-            padding: 18px;
-            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border-radius: 10px;
             border: none;
             font-weight: 600;
-            font-size: 13px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            font-size: 15px;
             cursor: pointer;
             transition: all 0.3s;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .btn-copy {
-            background: transparent;
-            border: 1px solid #8892b0;
-            color: #8892b0;
+            background-color: white;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
         }
-        .btn-copy:hover { border-color: var(--ivory-white); color: var(--ivory-white); }
+        .btn-copy:hover { background-color: #f8f9fa; border-color: #adb5bd; }
 
         .btn-verify {
-            background: var(--royal-gold);
-            color: var(--rich-black);
-            font-weight: 700;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, var(--accent-red), #b02a37);
+            color: white;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
         }
         .btn-verify:hover { 
-            background: #fff; 
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(220, 53, 69, 0.3);
         }
-        .btn-verify:disabled { background: #233554; color: #8892b0; box-shadow: none; cursor: not-allowed; transform: none; }
+        .btn-verify:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; transform: none; }
 
         .feedback-box {
-            margin-top: 25px;
+            margin-top: 20px;
             padding: 15px;
-            border: 1px solid;
+            border-radius: 8px;
             font-size: 14px;
             text-align: center;
             display: none;
-            letter-spacing: 1px;
+            font-weight: 500;
         }
-        .feedback-success { background: rgba(100, 255, 218, 0.1); color: #64ffda; border-color: rgba(100, 255, 218, 0.3); }
-        .feedback-info { background: rgba(212, 175, 55, 0.1); color: var(--royal-gold); border-color: rgba(212, 175, 55, 0.3); }
+        .feedback-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback-info { background: #cce5ff; color: #004085; border: 1px solid #b8daff; }
 
         /* Mobile Responsive */
         @media (max-width: 768px) {
-            #dashboard-container { flex-direction: column; width: 100%; height: 100%; border: none; }
+            #dashboard-container { flex-direction: column; }
             .message-list-panel { width: 100%; height: 100%; }
             .message-detail-panel { 
                 position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-                background: var(--midnight-blue);
-                z-index: 10; transform: translateX(100%); transition: transform 0.4s ease;
+                background: rgba(255,255,255,0.95);
+                backdrop-filter: blur(5px);
+                z-index: 10; 
+                transform: translateX(100%); 
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
             .message-detail-panel.show { transform: translateX(0); }
-            .back-btn { display: block; margin-bottom: 20px; color: var(--royal-gold); cursor: pointer; letter-spacing: 2px; font-size: 12px; text-transform: uppercase;}
+            .back-btn { display: block; margin-bottom: 20px; cursor: pointer; color: var(--primary-blue); font-weight: 600; }
             .action-group { grid-template-columns: 1fr; }
         }
         @media (min-width: 769px) { .back-btn { display: none; } }
@@ -387,11 +385,11 @@
 
     <!-- HALAMAN LOGIN -->
     <div id="login-container">
-        <div class="brand-logo">JASTEB<span>ROYALE</span></div>
-        <p class="login-subtitle">Exclusive Access Portal</p>
-        <input type="password" id="accessCode" class="login-input" placeholder="ENTER PASSKEY" onkeypress="handleEnter(event)">
-        <button onclick="checkLogin()" class="btn-login">Enter System</button>
-        <p id="errorMessage" class="error-text">ACCESS DENIED</p>
+        <div class="brand-logo">JASTEB<span>PRO</span></div>
+        <p class="login-subtitle">Secure Management Dashboard</p>
+        <input type="password" id="accessCode" class="login-input" placeholder="Enter Access Key..." onkeypress="handleEnter(event)">
+        <button onclick="checkLogin()" class="btn-login">Unlock System</button>
+        <p id="errorMessage" class="error-text">Access Denied: Invalid Key</p>
     </div>
 
     <!-- HALAMAN DASHBOARD -->
@@ -400,8 +398,8 @@
         <!-- Sidebar Kiri -->
         <div class="message-list-panel">
             <div class="sidebar-header">
-                <div class="sidebar-title">VIP DATABASE</div>
-                <input type="text" class="search-bar" placeholder="Search High Value Leads..." onkeyup="filterMessages(this.value)">
+                <div class="sidebar-title">Database Kontak</div>
+                <input type="text" class="search-bar" placeholder="Cari nomor, nama, atau status..." onkeyup="filterMessages(this.value)">
             </div>
             <div class="list-scroll" id="msgListContainer">
                 <!-- Data generated by JS -->
@@ -411,38 +409,43 @@
         <!-- Panel Kanan -->
         <div class="message-detail-panel" id="detailPanel">
             <div class="empty-state" id="emptyState">
-                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#233554" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                <h3>WAITING FOR SELECTION</h3>
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <h3 style="color:var(--text-main); margin-bottom:5px;">Siap Bekerja</h3>
+                <p>Pilih kontak dari daftar untuk melihat detail<br>dan melakukan tindakan verifikasi.</p>
             </div>
 
             <div class="detail-card" id="detailCard">
-                <div class="back-btn" onclick="closeDetail()">← Return to List</div>
+                <div class="back-btn" onclick="closeDetail()">← Kembali ke Daftar</div>
                 
                 <div class="detail-header">
-                    <div class="detail-title" id="detailSubject">Client Profile</div>
+                    <div class="detail-title" id="detailSubject">Detail Kontak</div>
                     <div class="detail-meta">
-                        ID: <span id="detailID">#000</span> | DATE: <span id="detailDate">-</span>
+                        <span>ID: <span id="detailID">#000</span></span>
+                        <span>•</span>
+                        <span>Tanggal: <span id="detailDate">-</span></span>
                     </div>
                 </div>
 
-                <div style="color: #8892b0; font-size: 14px; letter-spacing: 1px;">
-                    <p>REGISTERED WHATSAPP NUMBER:</p>
+                <div style="color: var(--text-secondary); font-size: 15px;">
+                    <p>Nomor WhatsApp terdaftar untuk sistem broadcast:</p>
                     
                     <div class="wa-number-box">
                         <div class="wa-number-display" id="detailNumber">+62 8xx-xxxx-xxxx</div>
-                        <div style="margin-top: 15px; font-size: 11px; color: #64ffda; letter-spacing: 2px; text-transform: uppercase;">
-                            ● Verified Active Status
+                        <div style="margin-top: 10px; font-size: 13px; color: #28a745; font-weight: 600;">
+                            ● Online & Active
                         </div>
                     </div>
                 </div>
                 
                 <div class="action-group">
                     <button class="action-btn btn-copy" onclick="copyToClipboard()">
-                        Copy Number
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Salin Nomor
                     </button>
                     
                     <button class="action-btn btn-verify" id="btnVerify" onclick="simulateSendCode()">
-                        REQUEST VERIFICATION CODE
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        Kirim Kode Verifikasi
                     </button>
                 </div>
 
@@ -453,7 +456,7 @@
 
     <script>
         // --- KONFIGURASI ---
-        const CORRECT_CODE = ""; // Kode akses baru
+        const CORRECT_CODE = "JASTEB_FREE"; // Kode login dummy
         let messagesData = [];
 
         // --- FUNGSI LOGIN ---
@@ -470,18 +473,19 @@
                     loginBox.style.display = 'none';
                     dashboard.style.display = 'flex';
                     generateData();
-                }, 500);
+                }, 300);
             } else {
                 errorMsg.style.display = 'block';
                 const inputField = document.getElementById('accessCode');
-                inputField.style.borderColor = '#ff5f5f';
+                inputField.style.borderColor = 'var(--accent-red)';
                 inputField.value = '';
                 inputField.focus();
                 
+                // Shake effect
                 loginBox.animate([
                     { transform: 'translateX(0)' },
-                    { transform: 'translateX(-5px)' },
-                    { transform: 'translateX(5px)' },
+                    { transform: 'translateX(-10px)' },
+                    { transform: 'translateX(10px)' },
                     { transform: 'translateX(0)' }
                 ], { duration: 300 });
             }
@@ -496,7 +500,7 @@
             const listContainer = document.getElementById('msgListContainer');
             let html = '';
             
-            for (let i = 1; i <= 100; i++) { // Dibuat 100 agar terlihat eksklusif
+            for (let i = 1; i <= 150; i++) {
                 const p1 = Math.floor(Math.random() * 900) + 100;
                 const p2 = Math.floor(Math.random() * 9000) + 1000;
                 const p3 = Math.floor(Math.random() * 9000) + 1000;
@@ -505,23 +509,26 @@
 
                 const isActive = Math.random() > 0.2;
                 const statusDot = isActive ? `<span class="status-dot dot-green"></span>` : `<span class="status-dot dot-yellow"></span>`;
-                const statusText = isActive ? "ACTIVE CLIENT" : "PENDING APPROVAL";
+                const statusText = isActive ? "Active" : "Pending";
 
                 messagesData.push({
-                    id: 8000 + i,
-                    sender: `VIP Client ${i}`,
+                    id: 1000 + i,
+                    sender: `Customer ${i}`,
                     number: fullNumber,
                     cleanNumber: cleanNumber,
-                    subject: `Priority Verification #${i}`,
-                    date: `02 JUN 2026`,
+                    subject: `Verifikasi Akun #${i}`,
+                    date: `02 Jun 2026`,
                     statusText: statusText,
-                    preview: `Number: ${fullNumber} | Status: ${statusText}`
+                    preview: `Nomor terdeteksi: ${fullNumber}. Status: ${statusText}.`
                 });
 
                 html += `
                     <div class="msg-item" onclick="openMessage(${i-1})" id="msg-item-${i-1}">
-                        <div class="msg-sender">${statusDot} VIP Client ${i}</div>
-                        <div class="msg-preview">${fullNumber}</div>
+                        <div class="msg-header">
+                            <div class="msg-sender">${statusDot} Customer ${i}</div>
+                            <div class="msg-time">12:30</div>
+                        </div>
+                        <div class="msg-preview">${fullNumber} - ${statusText}</div>
                     </div>
                 `;
             }
@@ -556,33 +563,44 @@
         function copyToClipboard() {
             const number = document.getElementById('detailNumber').dataset.clean;
             navigator.clipboard.writeText(number).then(() => {
-                showFeedback("NUMBER COPIED TO CLIPBOARD", "success");
+                showFeedback("Nomor berhasil disalin ke clipboard!", "success");
             });
         }
 
-        // --- SIMULASI KODE VERIFIKASI ---
+        // --- SIMULASI KODE VERIFIKASI (LOGIKA RANDOM) ---
         function simulateSendCode() {
             const btn = document.getElementById('btnVerify');
             const feedback = document.getElementById('feedbackBox');
             
+            // UI Loading State
             const originalHTML = btn.innerHTML;
-            btn.innerHTML = `PROCESSING REQUEST...`;
+            btn.innerHTML = `
+                <svg class="spin-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>
+                Mengirim...
+            `;
             btn.disabled = true;
             hideFeedback();
 
-            // Animasi loading simple
-            btn.style.opacity = "0.7";
+            // Tambahkan style untuk animasi putar
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .spin-icon { animation: spin 1s linear infinite; }
+                @keyframes spin { 100% { transform: rotate(360deg); } }
+            `;
+            document.head.appendChild(style);
 
+            // Simulasi Delay 2 Detik
             setTimeout(() => {
                 // Generate Random 6 Digit Code
                 const randomCode = Math.floor(Math.random() * 900000) + 100000;
                 
                 // Tampilkan Hasil
-                showFeedback(`CODE GENERATED: ${randomCode}`, "info");
+                showFeedback(`Kode Verifikasi Terkirim: <strong>${randomCode}</strong>`, "info");
                 
+                // Reset Button
                 btn.innerHTML = originalHTML;
                 btn.disabled = false;
-                btn.style.opacity = "1";
+                document.head.removeChild(style);
             }, 2000);
         }
 
